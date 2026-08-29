@@ -1,5 +1,5 @@
 import datetime
-from jarvis.core.skill import Skill
+from nexus.core.skill import Skill
 
 class GreetingSkill(Skill):
     """A basic skill that handles greetings and time reporting."""
@@ -23,4 +23,4 @@ class GreetingSkill(Skill):
             current_time = datetime.datetime.now().strftime("%I:%M %p")
             return f"The current time is {current_time}."
 
-        return "Hello! I am JARVIS. How can I assist you today?"
+        return "Hello! I am Nexus. How can I assist you today?"

@@ -2,17 +2,17 @@ import os
 import sys
 from dotenv import load_dotenv
 
-from jarvis.core.assistant import JarvisAssistant
+from nexus.core.assistant import NexusAssistant
 
 def main():
-    """Run the JARVIS CLI application."""
+    """Run the Nexus CLI application."""
     # Load environment variables (API keys)
     load_dotenv()
 
-    print("Initializing JARVIS...")
-    jarvis = JarvisAssistant()
+    print("Initializing Nexus...")
+    nexus = NexusAssistant()
 
-    print("\nJARVIS is online. Type 'exit' or 'quit' to shut down.")
+    print("\nNexus is online. Type 'exit' or 'quit' to shut down.")
     print("-" * 50)
 
     while True:
@@ -20,17 +20,17 @@ def main():
             user_input = input("\nYou: ")
 
             if user_input.lower() in ['exit', 'quit', 'bye']:
-                print("JARVIS: Shutting down. Goodbye!")
+                print("Nexus: Shutting down. Goodbye!")
                 break
 
-            response = jarvis.process_command(user_input)
-            print(f"JARVIS: {response}")
+            response = nexus.process_command(user_input)
+            print(f"Nexus: {response}")
 
         except KeyboardInterrupt:
-            print("\nJARVIS: Shutting down. Goodbye!")
+            print("\nNexus: Shutting down. Goodbye!")
             break
         except Exception as e:
-            print(f"JARVIS: An unexpected error occurred: {e}")
+            print(f"Nexus: An unexpected error occurred: {e}")
 
 if __name__ == "__main__":
     main()

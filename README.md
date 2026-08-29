@@ -1,15 +1,15 @@
-# JARVIS AI Assistant
+# Nexus AI Assistant
 
 A personal AI assistant built with a modular, extensible architecture.
-Currently, JARVIS is in its initial stage, laying the foundation for future capabilities such as voice input/output, conversational AI, system commands, application launching, web search, memory, and tool/function calling.
+Currently, Nexus is in its initial stage, laying the foundation for future capabilities such as voice input/output, conversational AI, system commands, application launching, web search, memory, and tool/function calling.
 
 ## Architecture
 
 The project is structured around a central coordinator and dynamic skills loading:
 
-- **`jarvis/core/assistant.py`**: The `JarvisAssistant` class coordinates the application. It dynamically discovers and loads all skills available in the `jarvis/skills` module.
-- **`jarvis/core/skill.py`**: The abstract `Skill` base class. Any new capability added to JARVIS should inherit from this class, implement `can_handle()` to define what commands it responds to, and `execute()` to perform the logic.
-- **`jarvis/skills/`**: The directory where all specific capabilities reside.
+- **`nexus/core/assistant.py`**: The `NexusAssistant` class coordinates the application. It dynamically discovers and loads all skills available in the `nexus/skills` module.
+- **`nexus/core/skill.py`**: The abstract `Skill` base class. Any new capability added to Nexus should inherit from this class, implement `can_handle()` to define what commands it responds to, and `execute()` to perform the logic.
+- **`nexus/skills/`**: The directory where all specific capabilities reside.
 - **`main.py`**: The main entry point to start the CLI application.
 
 ## Prerequisites
@@ -27,7 +27,7 @@ The project is structured around a central coordinator and dynamic skills loadin
 
 ## Configuration
 
-JARVIS uses environment variables for secure management of API keys and configuration.
+Nexus uses environment variables for secure management of API keys and configuration.
 
 1. Copy the example environment file:
 
@@ -35,9 +35,9 @@ JARVIS uses environment variables for secure management of API keys and configur
    cp .env.example .env
    ```
 
-2. Open the `.env` file and add your API keys (e.g., OpenAI, Anthropic, Weather API, etc.) as they become necessary for new skills.
+2. Open the `.env` file and add your API keys (e.g., OpenAI, Google Gemini, Weather API, etc.) as they become necessary for new skills.
 
-## Running JARVIS
+## Running Nexus
 
 To start the minimal CLI application:
 
@@ -50,7 +50,7 @@ You can type commands like "hello" or "what time is it" to interact with the cur
 ## Adding New Capabilities (Skills)
 
 To add a new capability:
-1. Create a new Python file in the `jarvis/skills/` directory (e.g., `jarvis/skills/weather.py`).
-2. Define a class that inherits from `jarvis.core.skill.Skill`.
+1. Create a new Python file in the `nexus/skills/` directory (e.g., `nexus/skills/weather.py`).
+2. Define a class that inherits from `nexus.core.skill.Skill`.
 3. Implement the `can_handle(self, command: str) -> bool` and `execute(self, command: str, *args, **kwargs) -> str` methods.
-4. Restart the application. JARVIS will automatically discover and load your new skill.
+4. Restart the application. Nexus will automatically discover and load your new skill.

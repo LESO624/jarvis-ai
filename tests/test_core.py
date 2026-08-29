@@ -1,7 +1,7 @@
 import pytest
-from jarvis.core.assistant import JarvisAssistant
-from jarvis.core.skill import Skill
-from jarvis.skills.basic import GreetingSkill
+from nexus.core.assistant import NexusAssistant
+from nexus.core.skill import Skill
+from nexus.skills.basic import GreetingSkill
 
 class MockSkill(Skill):
     def __init__(self):
@@ -33,29 +33,30 @@ def test_greeting_skill():
     assert skill.can_handle("what time is it") is True
     assert skill.can_handle("do my laundry") is False
 
-    assert "Hello! I am JARVIS" in skill.execute("hello")
+    assert "Hello! I am Nexus" in skill.execute("hello")
     assert "The current time is" in skill.execute("what time is it")
 
-def test_jarvis_assistant_initialization():
-    """Test that JarvisAssistant loads skills correctly."""
-    jarvis = JarvisAssistant()
+def test_nexus_assistant_initialization():
+    """Test that NexusAssistant loads skills correctly."""
+    nexus = NexusAssistant()
 
     # Check that at least the GreetingSkill is loaded
-    assert any(isinstance(skill, GreetingSkill) for skill in jarvis.skills)
+    assert any(isinstance(skill, GreetingSkill) for skill in nexus.skills)
 
-def test_jarvis_assistant_routing():
-    """Test that JarvisAssistant routes commands to the right skill."""
-    jarvis = JarvisAssistant()
+def test_nexus_assistant_routing():
+    """Test that NexusAssistant routes commands to the right skill."""
+    nexus = NexusAssistant()
 
     # We add a mock skill directly to ensure deterministic testing
     mock_skill = MockSkill()
-    jarvis.skills.insert(0, mock_skill)
+    nexus.skills.insert(0, mock_skill)
 
-    response = jarvis.process_command("mock_command")
+    response = nexus.process_command("mock_command")
     assert response == "mock_response"
 
-    response = jarvis.process_command("unknown_command")
-    assert "I'm sorry, I don't know how to handle that command yet." in response
-
-    response = jarvis.process_command("")
+    response = nexus.process_command("")
     assert "Please provide a command." in response
+
+    # Gemini AI catches commands > 3 length now, testing fallback.
+    response = nexus.process_command("abc")
+    assert "I'm sorry, I don't know how to handle that command yet." in response

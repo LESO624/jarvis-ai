@@ -3,36 +3,46 @@ import inspect
 import pkgutil
 from typing import List, Optional
 
-from jarvis.core.skill import Skill
-import jarvis.skills
+from nexus.core.skill import Skill
+import nexus.skills
 
 
-class JarvisAssistant:
+class NexusAssistant:
     """
-    The central coordinator for JARVIS.
+    The central coordinator for Nexus.
     Manages skills and routes commands.
     """
 
     def __init__(self):
         self.skills: List[Skill] = []
-        self.name = "JARVIS"
+        self.name = "Nexus"
         self._load_skills()
 
     def _load_skills(self):
         """
-        Dynamically load all skills from the jarvis.skills package.
+        Dynamically load all skills from the nexus.skills package.
         """
-        package = jarvis.skills
+        package = nexus.skills
+
+        fallback_skills = []
 
         for _, module_name, _ in pkgutil.iter_modules(package.__path__):
-            module = importlib.import_module(f"jarvis.skills.{module_name}")
+            module = importlib.import_module(f"nexus.skills.{module_name}")
 
             for _, obj in inspect.getmembers(module, inspect.isclass):
                 if issubclass(obj, Skill) and obj != Skill:
-                    self.register_skill(obj())
+                    skill_instance = obj()
+                    if skill_instance.name == "GeminiAI":
+                        fallback_skills.append(skill_instance)
+                    else:
+                        self.register_skill(skill_instance)
+
+        # Register fallback skills last so they don't intercept other commands
+        for skill in fallback_skills:
+            self.register_skill(skill)
 
     def register_skill(self, skill: Skill):
-        """Register a new skill with JARVIS."""
+        """Register a new skill with Nexus."""
         self.skills.append(skill)
         print(f"Loaded skill: {skill.name}")
 

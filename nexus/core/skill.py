@@ -1,6 +1,6 @@
 class Skill:
     """
-    Base class for all JARVIS skills.
+    Base class for all Nexus skills.
     Any new capability should inherit from this class.
     """
 
